@@ -24,7 +24,7 @@ namespace InkFlip
 
         void Update()
         {
-            if (testKey == Key.None || IsComplete) return;
+            if (!CheatShortcuts.Enabled || testKey == Key.None || IsComplete) return;
             // when it sits on a room, the test key only works from inside that room
             if (zone != null && !zone.PlayerInside) return;
 

@@ -34,6 +34,15 @@ namespace InkFlip.EditorTools
             EnsureFolder(MaterialFolder);
             EnsureFolder(Root + "/Scenes");
 
+            // the planet worlds scene (visited from the planetarium) is built once; Tools > InkFlip > Set Up Planet Worlds rebuilds it
+            if (!File.Exists(PlanetWorldScenePath))
+            {
+                BuildPlanetWorldScene();
+                EnsureInBuildSettings(PlanetWorldScenePath);
+            }
+
+            EnsureOldDrawBoardPrefab(); // the easel's draw board, copied from the original scene
+
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             Shader paintableShader = Shader.Find("InkFlip/PaintableLit");
@@ -135,6 +144,11 @@ namespace InkFlip.EditorTools
 
             // the dialogue box, name plate and choice buttons (a prefab using your dialogue art; also not overwritten on rebuild)
             DialogueUIBuilder.AddToScene();
+
+            // visiting the planets once the planetarium is finished
+            AddPlanetWorldSystem();
+            AddCheatShortcuts();
+            AddIntroScreen();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();

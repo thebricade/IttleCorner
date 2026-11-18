@@ -15,6 +15,8 @@ namespace InkFlip
         Glove = 1 << 3,
         Sculpt = 1 << 4,
         Shape = 1 << 5,
+        // the easel: the old draw board, for making flat drawings to stand in (or lie on) a planet's world
+        Easel = 1 << 6,
         All = ~0,
     }
 
@@ -31,17 +33,32 @@ namespace InkFlip
         // abilities that have to be earned: they don't work anywhere, whatever a room allows, until Grant gives them.
         // The glove is earned in the Glove Room (by decorating it and picking it up); the ink blaster in the Hand Mix Studio
         // (by mixing three colours).
-        static Ability locked = Ability.Glove | Ability.InkBlaster;
+        // Sculpt and the easel belong to the planet worlds: they unlock while the player is visiting one.
+        const Ability StartLocked = Ability.Glove | Ability.InkBlaster | Ability.Sculpt | Ability.Easel;
+        static Ability locked = StartLocked;
+
+        // true while the player is in a planet's world, where everything is unlocked (earned or not)
+        static bool everythingUnlocked;
 
         // fired whenever the allowed set may have changed
         public static event Action Changed;
 
-        public static Ability Current => ((activeZones.Count > 0 ? activeZones[activeZones.Count - 1].abilities : Ability.All) & ~locked) | granted;
+        static Ability EffectiveLocked => everythingUnlocked ? Ability.None : locked;
+
+        public static Ability Current => ((activeZones.Count > 0 ? activeZones[activeZones.Count - 1].abilities : Ability.All) & ~EffectiveLocked) | granted;
 
         // true while the player hasn't earned this ability yet
         public static bool IsLocked(Ability ability)
         {
-            return (locked & ability) != 0;
+            return (EffectiveLocked & ability) != 0;
+        }
+
+        // unlock every ability for a while (a planet's world), then put things back as they were
+        public static void SetEverythingUnlocked(bool unlocked)
+        {
+            if (everythingUnlocked == unlocked) return;
+            everythingUnlocked = unlocked;
+            Changed?.Invoke();
         }
         public static RoomZone CurrentZone => activeZones.Count > 0 ? activeZones[activeZones.Count - 1] : null;
 
@@ -79,7 +96,8 @@ namespace InkFlip
         {
             activeZones.Clear();
             granted = Ability.None;
-            locked = Ability.Glove | Ability.InkBlaster;
+            locked = StartLocked;
+            everythingUnlocked = false;
             Changed = null;
         }
     }

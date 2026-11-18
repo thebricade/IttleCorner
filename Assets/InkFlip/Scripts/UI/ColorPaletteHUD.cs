@@ -139,7 +139,13 @@ namespace InkFlip
         {
             if (Abilities.IsLocked(tools.tools[index].requires))
             {
-                string hint = tools.tools[index].requires == Ability.InkBlaster ? "Mix 3 colours in the Candy Factory" : "Try the Glove Room";
+                Ability needed = tools.tools[index].requires;
+                if (needed == Ability.Sculpt || needed == Ability.Easel)
+                {
+                    ShowToast($"The {tools.tools[index].name} works inside a planet's world\nColour every planet, then visit one");
+                    return;
+                }
+                string hint = needed == Ability.InkBlaster ? "Mix 3 colours in the Candy Factory" : "Try the Glove Room";
                 ShowToast($"You haven't earned the {tools.tools[index].name} yet\n{hint}");
                 return;
             }

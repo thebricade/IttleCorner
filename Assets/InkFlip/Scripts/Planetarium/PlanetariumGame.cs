@@ -33,6 +33,12 @@ namespace InkFlip
         public bool Solved { get; private set; }
         public event System.Action SolvedEvent;
 
+        // the average ink colour measured for a planet (white until it has been measured)
+        public Color AverageColor(int index)
+        {
+            return average != null && index >= 0 && index < average.Length ? average[index] : Color.white;
+        }
+
         float[] coverage;
         Color[] average;
         bool[] painted;

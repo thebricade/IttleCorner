@@ -24,7 +24,7 @@ namespace InkFlip
         {
             if (IsComplete) return;
 
-            if (testKey != Key.None && zone != null && zone.PlayerInside && Keyboard.current != null && Keyboard.current[testKey].wasPressedThisFrame)
+            if (CheatShortcuts.Enabled && testKey != Key.None && zone != null && zone.PlayerInside && Keyboard.current != null && Keyboard.current[testKey].wasPressedThisFrame)
             {
                 if (game != null) game.ForceGoal();
                 MarkComplete();

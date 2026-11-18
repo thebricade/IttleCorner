@@ -38,7 +38,7 @@ namespace InkFlip
 
         void Update()
         {
-            if (testKey == Key.None || IsComplete) return;
+            if (!CheatShortcuts.Enabled || testKey == Key.None || IsComplete) return;
             if (zone != null && !zone.PlayerInside) return;
 
             Keyboard keyboard = Keyboard.current;

@@ -44,7 +44,7 @@ namespace InkFlip
 
             Keyboard keyboard = Keyboard.current;
             bool testAllowed = zone == null || zone.PlayerInside; // only from inside the room
-            if (testAllowed && testKey != Key.None && keyboard != null && keyboard[testKey].wasPressedThisFrame)
+            if (CheatShortcuts.Enabled && testAllowed && testKey != Key.None && keyboard != null && keyboard[testKey].wasPressedThisFrame)
             {
                 Finish();
                 return;
