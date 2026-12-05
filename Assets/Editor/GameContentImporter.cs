@@ -283,6 +283,8 @@ public class GameContentImporter : EditorWindow
         }
 
         fields.Add(current);
+        // a typed \n in the sheet becomes a line break, so a line can have paragraphs (a CSV row can't hold a real new line)
+        for (int f = 0; f < fields.Count; f++) fields[f] = fields[f].Replace("\\n", "\n");
         return fields.ToArray();
     }
 

@@ -15,6 +15,9 @@ namespace InkFlip
         [Tooltip("Tick this (in the inspector, while playing) to open every door without talking to anyone.")]
         public bool debugOpen;
 
+        // the tools the player gets once signed in
+        const Ability StartingTools = Ability.PaintBrush | Ability.Pencil;
+
         public static bool DoorsOpen { get; private set; }
         // true while a secretary is in the scene
         public static bool Exists => instances > 0;
@@ -26,6 +29,8 @@ namespace InkFlip
         void OnEnable()
         {
             instances++;
+            // the player starts empty-handed: the paint brush and pencil are handed over when the secretary opens the doors
+            if (!DoorsOpen) Abilities.Lock(StartingTools);
             MiniGameEvents.Requested += OnRequested;
         }
 
@@ -60,7 +65,21 @@ namespace InkFlip
             if (DoorsOpen) return;
             DoorsOpen = true;
             Opened?.Invoke();
-            if (announce) LineRoomUI.Instance.Say("All signed in - the doors are open!", 3.5f);
+
+            // the tools appear, and the paint brush goes straight into the player's hand
+            Abilities.Grant(StartingTools);
+            var switcher = FindAnyObjectByType<ToolSwitcher>();
+            if (switcher != null && switcher.tools != null)
+            {
+                for (int i = 0; i < switcher.tools.Length; i++)
+                {
+                    if (switcher.tools[i].requires != Ability.PaintBrush) continue;
+                    switcher.Select(i);
+                    break;
+                }
+            }
+
+            if (announce) LineRoomUI.Instance.Say("All signed in - the doors are open, and you've got your tools!", 4f);
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

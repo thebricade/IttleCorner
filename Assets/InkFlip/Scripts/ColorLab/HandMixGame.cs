@@ -32,7 +32,7 @@ namespace InkFlip
 
         [Header("Rules")]
         [Tooltip("Colour distance (Delta E) that counts as a match. About 2 is hard to see, 10 is clearly different.")]
-        public float matchDeltaE = 28f;
+        public float matchDeltaE = 20f;
         [Tooltip("Colour distance at or beyond which the closeness bar reads empty.")]
         public float farDeltaE = 70f;
         [Tooltip("How many samples must be matched to finish the room and earn the Ink Blaster.")]

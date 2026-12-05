@@ -8,7 +8,7 @@ namespace InkFlip
     // secretary) and how to play. It shows when the game starts and the player is frozen until they press the button,
     // Space or Enter. Press H at any time to read the controls again.
     //
-    // The whole screen is built in code. Edit the texts below (in the inspector or here) to change the wording.
+    // The whole screen is built in code. The wording is in the constants below.
     public class IntroScreen : MonoBehaviour
     {
         public FirstPersonController player;
@@ -16,16 +16,14 @@ namespace InkFlip
         public bool showOnStart = true;
         public Key helpKey = Key.H;
 
-        [Header("Words")]
-        public string title = "SUPERHERO INSTITUTE";
-        [TextArea(4, 12)]
-        public string welcome =
-            "You've just walked through the doors of the <b>Superhero Institute</b>, where everybody learns to use their powers.\n\n" +
-            "Your first stop is the reception desk. <b>Check in with the secretary, Penny</b>. Once she has signed you in, every door " +
-            "in the hall opens and your training can begin.\n\n" +
-            "Finish the challenge in each room and the elevator will take you up to the planetarium.";
-        [TextArea(8, 20)]
-        public string controls =
+        // the wording (edit it here)
+        const string Title = "SUPERHERO INSTITUTE";
+        const string Welcome =
+            "<size=44><b>Welcome!</b></size>\n\n" +
+            "You've just entered into the <b>SUPERHERO INSTITUTE</b>.\n\n" +
+            "All great heroes have entered into the doors.\n\n" +
+            "First check in with <b>Penny</b> at the desk so you can start your first set of challenges to learn about your powers.";
+        const string Controls =
             "<color=#FFD166>W A S D</color>   Move\n" +
             "<color=#FFD166>Mouse</color>   Look around\n" +
             "<color=#FFD166>Shift</color>   Sprint\n" +
@@ -122,17 +120,12 @@ namespace InkFlip
             Image panel = HudFactory.CreateImage("Panel", root.transform, null, new Color(0.13f, 0.15f, 0.25f, 0.98f), 0f);
             panel.rectTransform.sizeDelta = new Vector2(1560f, 860f);
 
-            Text heading = HudFactory.CreateText("Title", panel.transform, title, 64, TextAnchor.MiddleCenter);
+            Text heading = HudFactory.CreateText("Title", panel.transform, Title, 64, TextAnchor.MiddleCenter);
             heading.color = new Color(1f, 0.35f, 0.62f);
             heading.rectTransform.anchoredPosition = new Vector2(0f, 340f);
             heading.rectTransform.sizeDelta = new Vector2(1400f, 90f);
 
-            Text welcomeHeading = HudFactory.CreateText("WelcomeHeading", panel.transform, "WELCOME", 34, TextAnchor.MiddleLeft);
-            welcomeHeading.color = new Color(0.55f, 0.85f, 1f);
-            welcomeHeading.rectTransform.anchoredPosition = new Vector2(-400f, 250f);
-            welcomeHeading.rectTransform.sizeDelta = new Vector2(660f, 50f);
-
-            Text welcomeText = HudFactory.CreateText("Welcome", panel.transform, welcome, 29, TextAnchor.UpperLeft);
+            Text welcomeText = HudFactory.CreateText("Welcome", panel.transform, Welcome, 29, TextAnchor.UpperLeft);
             welcomeText.verticalOverflow = VerticalWrapMode.Overflow;
             welcomeText.rectTransform.anchoredPosition = new Vector2(-400f, 20f);
             welcomeText.rectTransform.sizeDelta = new Vector2(660f, 440f);
@@ -142,7 +135,7 @@ namespace InkFlip
             controlsHeading.rectTransform.anchoredPosition = new Vector2(400f, 250f);
             controlsHeading.rectTransform.sizeDelta = new Vector2(660f, 50f);
 
-            Text controlsText = HudFactory.CreateText("Controls", panel.transform, controls, 27, TextAnchor.UpperLeft);
+            Text controlsText = HudFactory.CreateText("Controls", panel.transform, Controls, 27, TextAnchor.UpperLeft);
             controlsText.verticalOverflow = VerticalWrapMode.Overflow;
             controlsText.lineSpacing = 1.15f;
             controlsText.rectTransform.anchoredPosition = new Vector2(400f, 30f);

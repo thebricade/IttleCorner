@@ -73,6 +73,8 @@ namespace InkFlip.EditorTools
             Material flowScreen = CreateMaterial("FlowScreen", unlit, "#FFFFFF", 0f);
             Material lampMaterial = CreateMaterial("PowerLamp", unlit, "#FFFFFF", 0f);
             LineTracePuzzle flow = BuildFlowBoard(group, new Vector3(-6f, 1.75f, -9.1f), Vector3.right, flowFrame, flowScreen, lampMaterial);
+            // once the room has power, Squiggle moves on to asking for nanobots
+            flow.gameObject.AddComponent<ConversationAfterPower>().puzzle = flow;
 
             // ceiling lamps over the race table that come on with the power
             var lamps = new System.Collections.Generic.List<Renderer>(flow.powerLamps);

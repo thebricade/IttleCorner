@@ -114,9 +114,6 @@ namespace InkFlip.EditorTools
                 group.Find(crateName).gameObject.AddComponent<Grabbable>();
             }
 
-            // ---- Mitten explains the room (lines come from Dialogue.csv) ----
-            PlaceTalker(group, "Mitten", "Assets/Prototype/Messy Image/buddy_01.png", new Vector3(-1.3f, 0f, 8.6f), 1.1f);
-
             // ---- the game and the goal ----
             var gameObject = new GameObject("GloveRoomGame");
             gameObject.transform.SetParent(group, false);

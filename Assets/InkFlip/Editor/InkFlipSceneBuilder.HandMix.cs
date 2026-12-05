@@ -155,9 +155,6 @@ namespace InkFlip.EditorTools
             pickup.itemName = "Ink Blaster";
             pickup.pickedUpMessage = "You got the Ink Blaster!\nMake your own ink colours at the palette machine.";
 
-            // ---- Smudge runs the factory ----
-            PlaceTalker(group, "Smudge", "Assets/Prototype/Messy Image/buddy_04.png", new Vector3(8.3f, 0f, -7.3f), 1.1f);
-
             // ---- the game and the goal ----
             var gameObject = new GameObject("HandMix");
             gameObject.transform.SetParent(group, false);

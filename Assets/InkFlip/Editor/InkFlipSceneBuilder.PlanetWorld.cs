@@ -37,6 +37,7 @@ namespace InkFlip.EditorTools
             bool added = AddPlanetWorldSystem();
             AddCheatShortcuts();
             AddIntroScreen();
+            ApplySceneUpdates();
             if (added) EditorSceneManager.SaveOpenScenes();
 
             Debug.Log(added

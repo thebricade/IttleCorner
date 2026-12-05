@@ -53,6 +53,15 @@ namespace InkFlip
             return (EffectiveLocked & ability) != 0;
         }
 
+        // take an ability away until Grant gives it back (the paint brush waits for the secretary to open the doors)
+        public static void Lock(Ability ability)
+        {
+            if (ability == Ability.None || (locked & ability) == ability) return;
+            locked |= ability;
+            granted &= ~ability;
+            Changed?.Invoke();
+        }
+
         // unlock every ability for a while (a planet's world), then put things back as they were
         public static void SetEverythingUnlocked(bool unlocked)
         {

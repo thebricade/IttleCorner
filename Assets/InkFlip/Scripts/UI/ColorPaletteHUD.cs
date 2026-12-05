@@ -145,6 +145,11 @@ namespace InkFlip
                     ShowToast($"The {tools.tools[index].name} works inside a planet's world\nColour every planet, then visit one");
                     return;
                 }
+                if (needed == Ability.PaintBrush || needed == Ability.Pencil)
+                {
+                    ShowToast($"You don't have the {tools.tools[index].name} yet\nCheck in with Penny at the desk");
+                    return;
+                }
                 string hint = needed == Ability.InkBlaster ? "Mix 3 colours in the Candy Factory" : "Try the Glove Room";
                 ShowToast($"You haven't earned the {tools.tools[index].name} yet\n{hint}");
                 return;
